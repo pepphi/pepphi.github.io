@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Anna palautetta tai lähetä viesti Suomen kansallispuistot -sivustolle.">
+  <title>Palaute – Suomen kansallispuistot</title>
+  <link rel="stylesheet" href="uusilomake.css">
+  <!-- defer: skripti ajetaan vasta, kun sivu on ladattu -->
+  <script src="uusilomake.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
+
+  <header>
+    <div class="brandi">
+      <a href="index.html" class="logo">
+        <img src="kansallispuistologo.jpg" alt="Suomen kansallispuistot – etusivulle">
+      </a>
+      <h1>Suomen kansallispuistot</h1>
+    </div>
+    <nav aria-label="Päävalikko">
+      <ul>
+        <li><a href="index.html">Etusivu</a></li>
+        <li><a href="puistot.html">Puistot</a></li>
+        <li><a href="retkivinkit.html">Retkivinkit</a></li>
+        <li><a href="uusilomake.html" aria-current="page">Palaute</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="sisalto">
+    <h2>Anna palautetta</h2>
+    <p>Kerro meille retkikokemuksistasi tai kysy kansallispuistoista. Tähdellä (*) merkityt kentät ovat pakollisia.</p>
+
+    <form id="palautelomake" class="lomake">
+
+      <!-- Yhteystiedot: tekstikentät -->
+      <fieldset>
+        <legend>Yhteystiedot</legend>
+
+        <div class="kentat">
+          <div class="kentta">
+            <label for="nimi">Nimi *</label>
+            <input type="text" id="nimi" name="nimi"
+                   autocomplete="name" minlength="2" required>
+          </div>
+
+          <div class="kentta">
+            <label for="sahkoposti">Sähköposti *</label>
+            <input type="email" id="sahkoposti" name="sahkoposti"
+                   autocomplete="email" placeholder="nimi@esimerkki.fi" required>
+          </div>
+
+          <div class="kentta">
+            <label for="puhelin">Puhelinnumero</label>
+            <input type="tel" id="puhelin" name="puhelin"
+                   autocomplete="tel" placeholder="040 1234567"
+                   pattern="[+]?[0-9 ]{7,15}"
+                   title="Vain numeroita ja välilyöntejä, alussa voi olla +">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Monivalinta: radiobuttonit -->
+      <fieldset>
+        <legend>Kuinka usein retkeilet? *</legend>
+
+        <label class="valinta">
+          <input type="radio" name="retkeily" value="viikoittain" required>
+          Viikoittain
+        </label>
+        <label class="valinta">
+          <input type="radio" name="retkeily" value="kuukausittain">
+          Kuukausittain
+        </label>
+        <label class="valinta">
+          <input type="radio" name="retkeily" value="muutaman kerran vuodessa">
+          Muutaman kerran vuodessa
+        </label>
+        <label class="valinta">
+          <input type="radio" name="retkeily" value="harvemmin">
+          Harvemmin
+        </label>
+      </fieldset>
+
+      <!-- Monivalinta: checkboxit -->
+      <fieldset>
+        <legend>Mitkä puistot kiinnostavat sinua?</legend>
+
+        <label class="valinta">
+          <input type="checkbox" name="puistot" value="Nuuksio">
+          Nuuksio
+        </label>
+        <label class="valinta">
+          <input type="checkbox" name="puistot" value="Koli">
+          Koli
+        </label>
+        <label class="valinta">
+          <input type="checkbox" name="puistot" value="Oulanka">
+          Oulanka
+        </label>
+        <label class="valinta">
+          <input type="checkbox" name="puistot" value="Pallas-Yllästunturi">
+          Pallas-Yllästunturi
+        </label>
+        <label class="valinta">
+          <input type="checkbox" name="puistot" value="Repovesi">
+          Repovesi
+        </label>
+      </fieldset>
+
+      <!-- Monivalinta: alasvetovalikko + monirivinen tekstikenttä -->
+      <fieldset>
+        <legend>Viesti</legend>
+
+        <div class="kentta">
+          <label for="aihe">Viestin aihe *</label>
+          <select id="aihe" name="aihe" required>
+            <option value="">– Valitse aihe –</option>
+            <option value="Palaute sivustosta">Palaute sivustosta</option>
+            <option value="Retkikokemus">Retkikokemus</option>
+            <option value="Kysymys puistoista">Kysymys puistoista</option>
+            <option value="Muu asia">Muu asia</option>
+          </select>
+        </div>
+
+        <div class="kentta">
+          <label for="viesti">Viesti *</label>
+          <textarea id="viesti" name="viesti" rows="6"
+                    minlength="10" maxlength="1000"
+                    placeholder="Kirjoita viestisi tähän..." required></textarea>
+        </div>
+      </fieldset>
+
+      <!-- Painikkeet -->
+      <div class="lomake-painikkeet">
+        <button type="submit">Lähetä</button>
+        <button type="reset" class="painike-toissijainen">Tyhjennä</button>
+      </div>
+
+    </form>
+
+    <!-- JavaScript kirjoittaa tervehdyksen tähän lähetyksen jälkeen -->
+    <div id="vastaus" class="vastaus" aria-live="polite"></div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Suomen kansallispuistot – koulutehtävä</p>
+  </footer>
+
+</body>
+</html>
