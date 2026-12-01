@@ -1,3 +1,4 @@
+/* GitHubissa oleva versio */
 /* ===== Yhteinen tyyli kaikille sivuille ===== */
 
 /* Värit, varjot ja pyöristykset yhdessä paikassa – helppo muuttaa */
@@ -494,6 +495,566 @@ main > .kortit .kortti h3 {
     width: 44px;
     height: 44px;
   }
+}
+
+
+/* =========================================================
+   PUISTOT-SIVUN GRID-ASETTELU.
+   ========================================================= */
+
+/* ---------- Pääosioiden nimet ---------- */
+.navigaatio { grid-area: navigaatio; }
+.otsikko    { grid-area: otsikko; }
+.sivu .kortit { grid-area: kortit; }
+.mainos1    { grid-area: mainos1; }
+.mainos2    { grid-area: mainos2; }
+
+/* ---------- Korttien nimet ---------- */
+.kortti1  { grid-area: kortti1; }
+.kortti2  { grid-area: kortti2; }
+.kortti3  { grid-area: kortti3; }
+.kortti4  { grid-area: kortti4; }
+.kortti5  { grid-area: kortti5; }
+.kortti6  { grid-area: kortti6; }
+.kortti7  { grid-area: kortti7; }
+.kortti8  { grid-area: kortti8; }
+.kortti9  { grid-area: kortti9; }
+.kortti10 { grid-area: kortti10; }
+.kortti11 { grid-area: kortti11; }
+.kortti12 { grid-area: kortti12; }
+
+/* ---------- Kevyt, ilmava typografia ---------- */
+.sivu {
+  flex: 1;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sivu h1,
+.sivu h2,
+.sivu h3 {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* ---------- Navigaatio: kevyt palkki, pillerilinkit ---------- */
+.navigaatio {
+  background: white;
+  border-radius: var(--pyoristys-iso);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 6px;
+}
+
+.navigaatio a {
+  display: inline-block;
+  color: var(--teksti);
+  font-weight: 400;
+  text-align: left;
+  font-size: 13px;          /* pieni fontti mobiilissa */
+  padding: 6px 10px;        /* pieni padding mobiilissa */
+  border: none;
+  border-radius: 999px;
+  background: none;
+  letter-spacing: 0.02em;
+}
+
+.navigaatio a:hover,
+.navigaatio a:focus {
+  background: var(--vaalea);
+  color: var(--vihrea);
+  transform: none;
+}
+
+/* Aktiivinen sivu: keltainen korostus kuten muillakin sivuilla */
+.navigaatio a[aria-current="page"] {
+  background: var(--korostus);
+  color: var(--teksti);
+}
+
+.navigaatio a[aria-current="page"]:hover {
+  background: var(--korostus-tumma);
+}
+
+.navigaatio .fa {
+  width: 1.3em;
+  color: var(--vihrea);
+}
+
+/* ---------- Otsikko: iso "hero"-osio ---------- */
+.otsikko {
+  display: block;
+  background: white;
+  color: var(--teksti);
+  box-shadow: none;
+  border-radius: var(--pyoristys-iso);
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+.otsikko h1 {
+  color: var(--vihrea);
+  font-size: 2.2rem;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.otsikko figure {
+  margin: 0 0 2rem;
+}
+
+.otsikko figure img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: var(--pyoristys);
+}
+
+.otsikko h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.otsikko p {
+  color: var(--teksti-himmea);
+  max-width: 40ch;
+  margin: 0 auto 2rem;
+}
+
+/* Taulukko hero-osiossa: kevyempi ilme */
+.otsikko .taulukko-kehys {
+  border: none;
+  text-align: left;
+}
+
+.otsikko caption {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.otsikko th {
+  background: none;
+  color: var(--teksti-himmea);
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ---------- Kortit: ei laatikoita, kuva + teksti ---------- */
+/* Nollataan yleiset main-tyylit, jotta grid toimii */
+.sivu .kortit {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.sivu .kortti {
+  overflow: hidden;
+}
+
+.korttikuva {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;          /* täyttää alueen vääristymättä */
+  object-position: 20% 30%;   /* kohdistus */
+  border-radius: var(--pyoristys);
+  transition: transform 0.4s ease;
+}
+
+.sivu .kortti:hover .korttikuva {
+  transform: scale(1.03);
+}
+
+.sivu .kortti h3 {
+  font-size: 1.15rem;
+  margin-top: 0.9rem;
+}
+
+.sivu .kortti p {
+  color: var(--teksti-himmea);
+  font-size: 0.9rem;
+  margin: 0.2rem 0 0;
+}
+
+/* ---------- Mainokset: isot pyöristetyt kuvat ---------- */
+.mainos {
+  background: var(--vihrea);
+  border-radius: var(--pyoristys-iso);
+  overflow: hidden;
+  min-height: 180px;
+}
+
+.mainos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Mobiili (alle 600px): kaikki allekkain ---------- */
+.sivu {
+  display: grid;
+  gap: 2rem;
+  padding: 12px;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "navigaatio"
+    "otsikko"
+    "kortit"
+    "mainos1"
+    "mainos2";
+}
+
+.sivu .kortit {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "kortti1" "kortti2" "kortti3" "kortti4"
+    "kortti5" "kortti6" "kortti7" "kortti8"
+    "kortti9" "kortti10" "kortti11" "kortti12";
+}
+
+/* ---------- Tabletti (600px–900px) ---------- */
+@media (min-width: 600px) {
+  .sivu {
+    gap: 3rem 1.5rem;
+    padding: 20px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "navigaatio navigaatio"
+      "otsikko otsikko"
+      "kortit kortit"
+      "mainos1 mainos2";
+  }
+
+  .navigaatio {
+    position: sticky;
+    top: 10px;
+    z-index: 10;
+    justify-content: center;
+    padding: 8px;
+    box-shadow: var(--varjo);
+  }
+
+  .navigaatio a {
+    font-size: 15px;
+    padding: 8px 16px;
+  }
+
+  .otsikko { padding: 3.5rem 2.5rem; }
+  .otsikko h1 { font-size: 3rem; }
+  .otsikko figure img { height: 380px; }
+
+  .sivu .kortit {
+    gap: 2.5rem 1.5rem;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "kortti1 kortti2"
+      "kortti3 kortti4"
+      "kortti5 kortti6"
+      "kortti7 kortti8"
+      "kortti9 kortti10"
+      "kortti11 kortti12";
+  }
+
+  .mainos { min-height: 240px; }
+}
+
+/* ---------- Iso näyttö (yli 900px): sivupalkki vasemmalla ---------- */
+@media (min-width: 900px) {
+  .sivu {
+    gap: 4rem 2rem;
+    padding: 20px 40px 40px 20px;
+    grid-template-columns: 220px 1fr 1fr;
+    grid-template-areas:
+      "navigaatio otsikko otsikko"
+      "navigaatio kortit kortit"
+      "navigaatio mainos1 mainos2";
+  }
+
+  /* Pysyvä sivupalkki */
+  .navigaatio {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+    flex-direction: column;
+    gap: 4px;
+    padding: 24px 12px;
+  }
+
+  .navigaatio a {
+    display: block;
+    font-size: 16px;
+    padding: 12px 18px;
+  }
+
+  .otsikko { padding: 5rem 4rem; }
+  .otsikko h1 { font-size: 4.2rem; }
+  .otsikko figure img { height: 480px; }
+
+  .sivu .kortit {
+    gap: 3rem 1.5rem;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+      "kortti1 kortti2 kortti3 kortti4"
+      "kortti5 kortti6 kortti7 kortti8"
+      "kortti9 kortti10 kortti11 kortti12";
+  }
+
+  .korttikuva { height: 300px; }
+  .mainos { min-height: 320px; }
+}
+
+
+/* =========================================================
+   CSS-ANIMAATIOT.
+   ========================================================= */
+
+/* ---------- Avainkehykset ---------- */
+
+/* Liuku alhaalta ylös ja ilmesty näkyviin */
+@keyframes nousu {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pelkkä häivytys näkyviin */
+@keyframes haivytys {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Liuku vasemmalta (navigaatio) */
+@keyframes liuku-vasemmalta {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Napin "sykkivä" hehku */
+@keyframes syke {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.7); }
+  50%      { box-shadow: 0 0 0 12px rgba(255, 209, 102, 0); }
+}
+
+/* Ikonin heilahdus */
+@keyframes heilahdus {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-15deg); }
+  75%      { transform: rotate(15deg); }
+}
+
+/* Hidas zoomaus mainoskuviin ("Ken Burns" -efekti) */
+@keyframes hidas-zoom {
+  from { transform: scale(1); }
+  to   { transform: scale(1.12); }
+}
+
+/* Logon pyörähdys */
+@keyframes pyorahdys {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+
+/* ---------- 1. Sivun latautuessa ---------- */
+
+/* Yläpalkki ja logo */
+header:not(.otsikko) {
+  animation: haivytys 0.6s ease-out backwards;
+}
+
+/* Puistot-sivun navigaatio liukuu vasemmalta */
+.navigaatio {
+  animation: liuku-vasemmalta 0.6s ease-out backwards;
+}
+
+/* Otsikko-osio ja etusivun hero nousevat alhaalta */
+.otsikko,
+.hero,
+.johdanto {
+  animation: nousu 0.8s ease-out backwards;
+}
+
+.johdanto {
+  animation-delay: 0.2s;
+}
+
+
+/* ---------- 2. Kortit ilmestyvät vuorotellen ---------- */
+.sivu .kortti,
+main > .kortit .kortti {
+  animation: nousu 0.6s ease-out backwards;
+}
+
+/* Jokainen kortti alkaa hieman edellistä myöhemmin */
+.kortti1,  main > .kortit .kortti:nth-child(1) { animation-delay: 0.30s; }
+.kortti2,  main > .kortit .kortti:nth-child(2) { animation-delay: 0.40s; }
+.kortti3,  main > .kortit .kortti:nth-child(3) { animation-delay: 0.50s; }
+.kortti4  { animation-delay: 0.60s; }
+.kortti5  { animation-delay: 0.70s; }
+.kortti6  { animation-delay: 0.80s; }
+.kortti7  { animation-delay: 0.90s; }
+.kortti8  { animation-delay: 1.00s; }
+.kortti9  { animation-delay: 1.10s; }
+.kortti10 { animation-delay: 1.20s; }
+.kortti11 { animation-delay: 1.30s; }
+.kortti12 { animation-delay: 1.40s; }
+
+
+/* ---------- 3. Hover-efektit korteissa ---------- */
+.sivu .kortti,
+main > .kortit .kortti {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sivu .kortti:hover,
+main > .kortit .kortti:hover {
+  transform: translateY(-6px);       /* kortti nousee */
+}
+
+main > .kortit .kortti:hover {
+  box-shadow: var(--varjo);
+}
+
+/* Otsikon väri vaihtuu pehmeästi */
+.kortti h3 {
+  transition: color 0.3s ease;
+}
+
+.kortti:hover h3 {
+  color: var(--vihrea-vaalea);
+}
+
+
+/* ---------- 4. Navigaation ikonit heilahtavat ---------- */
+.navigaatio .fa {
+  display: inline-block;             /* transform toimii vain blokille */
+}
+
+.navigaatio a:hover .fa,
+.navigaatio a:focus .fa {
+  animation: heilahdus 0.5s ease-in-out;
+}
+
+
+/* ---------- 5. Logo pyörähtää hoverissa ---------- */
+img.logo,
+a.logo img {
+  transition: transform 0.6s ease;
+}
+
+header:not(.otsikko) h1:hover img.logo,
+a.logo:hover img,
+a.logo:focus img {
+  animation: pyorahdys 0.8s ease-in-out;
+}
+
+
+/* ---------- 6. Nappi sykkii kevyesti ---------- */
+.nappi {
+  animation: syke 2.5s ease-in-out infinite;
+}
+
+.nappi:hover {
+  animation-play-state: paused;      /* syke pysähtyy hoverissa */
+}
+
+
+/* ---------- 7. Mainoskuvat zoomaavat hitaasti ---------- */
+.mainos img {
+  animation: hidas-zoom 12s ease-in-out infinite alternate;
+}
+
+
+/* ---------- 8. Navigaatiolinkin alleviivaus kasvaa (muut sivut) ---------- */
+header nav a {
+  background-image: linear-gradient(var(--korostus), var(--korostus));
+  background-size: 0% 3px;
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  transition: background-size 0.3s ease, background-color var(--siirtyma),
+    color var(--siirtyma), border-color var(--siirtyma), transform var(--siirtyma);
+}
+
+header nav a:hover {
+  background-size: 70% 3px;
+}
+
+
+/* ---------- A. Headerin kuva-teksti-animaatio ---------- */
+
+/* Logo pyörähtää ja kasvaa näkyviin */
+@keyframes logo-sisaan {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-180deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Otsikkoteksti liukuu oikealta logon viereen */
+@keyframes teksti-sisaan {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+    letter-spacing: 0.2em;
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    letter-spacing: normal;
+  }
+}
+
+img.logo,
+a.logo img {
+  animation: logo-sisaan 0.9s ease-out backwards;
+}
+
+.brandi h1 {
+  animation: teksti-sisaan 0.9s ease-out 0.4s backwards;
+}
+
+
+/* ---------- C. Section-osioiden kuvat ---------- */
+
+/* Etusivun hero-kuva zoomaa hitaasti */
+.hero img {
+  animation: hidas-zoom 15s ease-in-out infinite alternate;
+}
+
+/* Muiden sivujen kuvat: mustavalkoisesta väreihin hoverissa */
+main figure img {
+  filter: grayscale(60%);
+  transition: filter 0.6s ease, transform 0.6s ease;
+}
+
+main figure img:hover {
+  filter: grayscale(0%);
+  transform: scale(1.02);
 }
 
 
