@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muistipeli</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script src="peli.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Päävalikko">
+      <a href="index.html" class="logo">🌲 Suomen luonto</a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Etusivu</a></li>
+        <li><a href="galleria.html">Galleria</a></li>
+        <li><a href="peli.html" class="active">Peli</a></li>
+      </ul>
+
+      <button class="theme-toggle" aria-label="Vaihda teemaa">🌙</button>
+      <button class="hamburger" aria-label="Avaa valikko" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Luonnon muistipeli</h1>
+      <p>Etsi parit.</p>
+    </section>
+
+    <section class="game">
+      <div class="game-stats">
+        <p>Siirrot: <strong id="moves">0</strong></p>
+        <p>Parit: <strong id="pairs">0</strong> / 8</p>
+        <button id="restart" class="btn">Uusi peli</button>
+      </div>
+
+      <div class="board" id="board"></div>
+
+      <p class="game-message" id="message" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Suomen luonto – koulutehtävä</p>
+  </footer>
+</body>
+</html>

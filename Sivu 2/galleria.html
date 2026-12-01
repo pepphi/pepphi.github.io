@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galleria</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Päävalikko">
+      <a href="index.html" class="logo">🌲 Suomen luonto</a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Etusivu</a></li>
+        <li><a href="galleria.html" class="active">Galleria</a></li>
+        <li><a href="peli.html">Peli</a></li>
+      </ul>
+
+      <button class="theme-toggle" aria-label="Vaihda teemaa">🌙</button>
+      <button class="hamburger" aria-label="Avaa valikko" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Kuvagalleria</h1>
+      <p>Klikkaa kuvaa avataksesi sen. Selaa nuolilla tai näppäimistön nuolinäppäimillä.</p>
+    </section>
+
+    <section class="gallery">
+      <img src="kuvat/hossa copy.JPG" alt="Hossa">
+      <img src="kuvat/koli copy.JPG" alt="Koli">
+      <img src="kuvat/nuuksio copy.WEBP" alt="Nuuksio">
+      <img src="kuvat/riisitunturi copy.JPG" alt="Riisitunturi">
+      <img src="kuvat/saimaa copy.JPG" alt="Saimaa">
+      <img src="kuvat/seitseminen.JPG" alt="Seitseminen">
+      <img src="kuvat/urho-kekkonen.JPG" alt="Urho-Kekkonen">
+      <img src="kuvat/poro copy.jpg" alt="Pallas">
+    </section>
+  </main>
+
+  <div class="lightbox" aria-hidden="true">
+    <button class="lb-close" aria-label="Sulje">&times;</button>
+    <button class="lb-prev" aria-label="Edellinen kuva">&#10094;</button>
+    <figure>
+      <img src="" alt="">
+      <figcaption></figcaption>
+    </figure>
+    <button class="lb-next" aria-label="Seuraava kuva">&#10095;</button>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Suomen luonto – koulutehtävä</p>
+  </footer>
+</body>
+</html>

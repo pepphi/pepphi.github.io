@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suomen luonto</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Päävalikko">
+      <a href="index.html" class="logo">🌲 Suomen luonto</a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="active">Etusivu</a></li>
+        <li><a href="galleria.html">Galleria</a></li>
+        <li><a href="peli.html">Peli</a></li>
+      </ul>
+
+      <button class="theme-toggle" aria-label="Vaihda teemaa">🌙</button>
+      <button class="hamburger" aria-label="Avaa valikko" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Tervetuloa Suomen luontoon</h1>
+      <p>Luontokuvia kansallispuistoista</p>
+    </section>
+
+  
+    <section class="slideshow" aria-label="Kuvakaruselli">
+      <figure class="slide active">
+        <img src="kuvat/hossa copy.JPG" alt="Hossa">
+        <figcaption>Hossa</figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="kuvat/koli copy.JPG" alt="koli">
+        <figcaption>Koli</figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="kuvat/urho-kekkonen.JPG" alt="Urho-Kekkonen">
+        <figcaption>Urho-Kekkonen</figcaption>
+      </figure>
+      <figure class="slide">
+        <img src="kuvat/nuuksio copy.WEBP" alt="Nuuksio">
+        <figcaption>Nuuksio</figcaption>
+      </figure>
+
+      <button class="slide-btn prev" aria-label="Edellinen kuva">&#10094;</button>
+      <button class="slide-btn next" aria-label="Seuraava kuva">&#10095;</button>
+
+      <div class="dots"></div>
+    </section>
+
+    <section class="info">
+      <article class="card">
+        <h2>📷 Galleria</h2>
+        <p>Katso lisää kuvia gallerian puolelta. Klikkaa kuvaa, niin se avautuu isona.</p>
+        <a href="galleria.html" class="btn">Galleriaan</a>
+      </article>
+      <article class="card">
+        <h2>🎮 Muistipeli</h2>
+        <p>Löydä luontoaiheiset parit mahdollisimman vähillä siirroilla.</p>
+        <a href="peli.html" class="btn">Pelaamaan</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Suomen luonto – koulutehtävä</p>
+  </footer>
+</body>
+</html>
